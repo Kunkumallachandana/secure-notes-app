@@ -1,0 +1,26 @@
+[
+  {
+    "text": "srini",
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "reminder": null
+  },
+  {
+    "text": "sai",
+    "createdAt": "2026-05-24T00:00:00.000Z",
+    "reminder": null
+  },
+  {
+    "text": "chandu",
+    "createdAt": "2026-05-24T13:54:14.681Z",
+    "reminder": null
+  },
+  {
+    "text": "today i felt bad about myself i have to change and work out properly to get a job",
+    "createdAt": "2026-05-24T13:55:13.846Z",
+    "reminder": {
+      "date": "2026-05-24",
+      "time": "07:27",
+      "message": "alert"
+    }
+  }
+]

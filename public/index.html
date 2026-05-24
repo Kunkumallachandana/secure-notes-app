@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureNotes - Professional Notes Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PIN Modal -->
+    <div id="pinModal" class="modal">
+        <div class="modal-content pin-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-lock"></i> SecureNotes Access</h2>
+            </div>
+            <div class="modal-body">
+                <p id="pinModalText">Set your 4-digit PIN to protect your notes:</p>
+                <div class="pin-input-group">
+                    <input type="password" id="pinInput" class="pin-input" placeholder="Enter PIN" maxlength="6">
+                    <button id="togglePinVisibility" class="pin-toggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <p id="pinError" class="error-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="pinSubmitBtn" class="btn-primary">Set PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="app-title"><i class="fas fa-lock-open"></i> SecureNotes</h1>
+                    <p class="app-subtitle">Your secure & organized note-taking companion</p>
+                </div>
+                <div class="header-right">
+                    <button id="settingsBtn" class="btn-icon" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-icon danger" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-wrapper">
+                    <div class="input-field">
+                        <textarea id="noteInput" class="note-input" placeholder="Write your note here..." rows="3"></textarea>
+                    </div>
+                    <div class="input-actions">
+                        <button id="addBtn" class="btn-add"><i class="fas fa-check"></i> Add Note</button>
+                        <button id="clearBtn" class="btn-secondary"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter & Search Section -->
+            <section class="filter-section">
+                <div class="filter-group">
+                    <input type="text" id="searchInput" class="search-box" placeholder="Search notes...">
+                    <select id="filterSelect" class="filter-select">
+                        <option value="all">All Notes</option>
+                        <option value="today">Today's Notes</option>
+                        <option value="with-reminder">With Reminder</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <span id="noteCount" class="stat-number">0</span>
+                    <p class="stat-label">Total Notes</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bell"></i>
+                    <span id="reminderCount" class="stat-number">0</span>
+                    <p class="stat-label">Reminders</p>
+                </div>
+            </section>
+
+            <!-- Notes List Section -->
+            <section class="notes-section">
+                <h2 class="section-title">
+                    <i class="fas fa-sticky-note"></i> Your Notes
+                </h2>
+                <ul id="notesList" class="notes-list"></ul>
+                <div id="emptyState" class="empty-state">
+                    <i class="fas fa-lightbulb"></i>
+                    <p>No notes yet. Start by creating your first note!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <p>&copy; 2026 SecureNotes. Your thoughts, secured.</p>
+        </footer>
+    </div>
+
+    <!-- Reminder Modal -->
+    <div id="reminderModal" class="modal">
+        <div class="modal-content reminder-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-bell"></i> Set Reminder</h2>
+                <button class="modal-close" onclick="closeReminderModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="reminderDate">Date:</label>
+                    <input type="date" id="reminderDate" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="reminderTime">Time:</label>
+                    <input type="time" id="reminderTime" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="reminderMessage">Message:</label>
+                    <textarea id="reminderMessage" class="form-input" rows="3" placeholder="Add a reminder message..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelReminderBtn" class="btn-secondary" onclick="closeReminderModal()">Cancel</button>
+                <button id="setReminderBtn" class="btn-primary">Set Reminder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content edit-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Note</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="editNoteInput" class="note-input" rows="5"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+                <button id="saveEditBtn" class="btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
